@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI EcoMind - Zero Gravity</title>
+    <!-- Modern Tech Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Cosmic Background and Particles -->
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+    
+
+
+    <div class="space-container">
+        <!-- Light Beams connecting modules -->
+        <div class="light-beam beam-1"></div>
+        <div class="light-beam beam-2"></div>
+
+        <!-- Analyzer Module (The Core App) -->
+        <section id="analyzer" class="floating-module levitate-medium parallax-layer-2 focus-module">
+            <div class="module-content">
+                <h2 class="neon-text">Eco Calculator</h2>
+                <form method="POST">
+                    <div class="input-group">
+                        <label>AC Usage (hrs)</label>
+                        <input type="number" step="any" name="ac" placeholder="e.g. 5" required>
+                    </div>
+                    
+                    <div class="input-group" style="display:flex; flex-direction:row; gap:10px;">
+                        <div style="flex:1">
+                            <label>Fans Count</label>
+                            <input type="number" name="fans" placeholder="e.g. 3" required>
+                        </div>
+                        <div style="flex:1">
+                            <label>Fans Usage (hrs)</label>
+                            <input type="number" step="any" name="fans_hrs" placeholder="e.g. 10" required>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group" style="display:flex; flex-direction:row; gap:10px;">
+                        <div style="flex:1">
+                            <label>Lights Count</label>
+                            <input type="number" name="lights" placeholder="e.g. 6" required>
+                        </div>
+                        <div style="flex:1">
+                            <label>Lights Usage (hrs)</label>
+                            <input type="number" step="any" name="lights_hrs" placeholder="e.g. 8" required>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Water (liters)</label>
+                        <input type="number" step="any" name="water" placeholder="e.g. 250" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Waste Type</label>
+                        <div class="select-wrapper">
+                            <select name="waste">
+                                <option value="plastic">Plastic</option>
+                                <option value="organic">Organic</option>
+                                <option value="mixed">Mixed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="glow-btn">Initialize Scan</button>
+                </form>
+            </div>
+        </section>
+
+
+
+        {% if result %}
+        <!-- Floating Result Module -->
+        <section id="result" class="floating-module levitate-float result-module">
+            <div class="module-content">
+                <h2 class="neon-text success">Analysis Complete</h2>
+                
+                <div class="result-grid">
+                    <div class="result-data">
+                        <span class="icon">⚡</span>
+                        <div class="data-text">
+                            <span class="label">Energy</span>
+                            <span class="value">{{units}} <small>u</small></span>
+                        </div>
+                    </div>
+                    <div class="result-data">
+                        <span class="icon">💰</span>
+                        <div class="data-text">
+                            <span class="label">Cost</span>
+                            <span class="value">₹{{cost}}</span>
+                        </div>
+                    </div>
+                    <div class="result-data">
+                        <span class="icon">🌱</span>
+                        <div class="data-text">
+                            <span class="label">Score</span>
+                            <span class="value score neon-green">{{score}}</span>
+                        </div>
+                    </div>
+                    <div class="result-data">
+                        <span class="icon">📊</span>
+                        <div class="data-text">
+                            <span class="label">Level</span>
+                            <span class="value">{{level}}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Energy Breakdown Chart -->
+                <div class="chart-container" style="margin-top: 20px; position: relative; height:250px; width:100%;">
+                    <canvas id="energyChart"></canvas>
+                </div>
+
+                <div class="suggestions-box">
+                    <h3>💡 Optimal Directives</h3>
+                    <ul>
+                        {% for tip in tips %}
+                            <li>{{tip}}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+    </div>
+
+    <script>
+        // Simple parallax effect driven by mouse movement
+        document.addEventListener('mousemove', (e) => {
+            const layers = document.querySelectorAll('[class*="parallax-layer"]');
+            const speed = 0.05;
+            const x = (window.innerWidth - e.pageX * speed) / 100;
+            const y = (window.innerHeight - e.pageY * speed) / 100;
+            
+            layers.forEach((layer, index) => {
+                const layerSpeed = (index + 1) * 2;
+                layer.style.transform = `translate(${x * layerSpeed}px, ${y * layerSpeed}px)`;
+            });
+        });
+        
+        // Auto scroll to result if exists
+        window.addEventListener('load', () => {
+            const resultModule = document.getElementById('result');
+            if (resultModule) {
+                resultModule.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+
+        {% if result %}
+        // Initialize Chart.js
+        window.addEventListener('load', () => {
+            const ctx = document.getElementById('energyChart').getContext('2d');
+            
+            // Set default color for labels and title
+            Chart.defaults.color = '#ccc';
+            Chart.defaults.font.family = "'Rajdhani', sans-serif";
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['AC Usage', 'Fans', 'Lights'],
+                    datasets: [{
+                        label: 'Energy Units',
+                        data: [{{ac_units}}, {{fan_units}}, {{light_units}}],
+                        backgroundColor: [
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(188, 19, 254, 0.7)',
+                            'rgba(57, 255, 20, 0.7)'
+                        ],
+                        borderColor: [
+                            '#00f3ff',
+                            '#bc13fe',
+                            '#39ff14'
+                        ],
+                        borderWidth: 2,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 14 }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Energy Breakdown Breakdown',
+                            font: { family: "'Orbitron', sans-serif", size: 16 },
+                            color: '#00f3ff'
+                        }
+                    },
+                    layout: { padding: 10 }
+                }
+            });
+        });
+        {% endif %}
+    </script>
+</body>
+</html>

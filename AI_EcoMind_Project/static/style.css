@@ -1,0 +1,531 @@
+/* Zero Gravity Cosmic UI System */
+:root {
+    --space-bg: #03040b;
+    --star-color: #ffffff;
+    --neon-blue: #00f3ff;
+    --neon-purple: #bc13fe;
+    --neon-green: #39ff14;
+    --glass-dark: rgba(10, 15, 30, 0.6);
+    --glass-border: rgba(0, 243, 255, 0.2);
+    --text-glow: 0 0 10px rgba(0, 243, 255, 0.7);
+    --box-glow: 0 0 20px rgba(0, 243, 255, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+body {
+    background-color: var(--space-bg);
+    color: #e0e0e0;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+h1, h2, h3, .neon-text {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+}
+
+/* Background Stars */
+#stars, #stars2, #stars3 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: transparent;
+}
+
+/* Generates space dust and stars */
+#stars {
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.5);
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, var(--star-color), rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, rgba(0, 243, 255, 0.8), rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 50px 160px, var(--star-color), rgba(0,0,0,0)),
+        radial-gradient(3px 3px at 90px 40px, var(--star-color), rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 130px 80px, var(--star-color), rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: stardrift 100s linear infinite;
+}
+
+#stars2 {
+    background-image: 
+        radial-gradient(1px 1px at 10px 10px, var(--star-color), rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 150px 150px, var(--star-color), rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 60px 120px, var(--star-color), rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 300px 300px;
+    animation: stardrift 150s linear infinite backwards;
+}
+
+@keyframes stardrift {
+    0% { background-position: 0 0; }
+    100% { background-position: -1000px 1000px; }
+}
+
+/* Floating Navigation */
+.floating-nav {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: var(--glass-dark);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 40px;
+    padding: 10px 30px;
+    box-shadow: var(--box-glow);
+    animation: float-nav 6s ease-in-out infinite;
+}
+
+@keyframes float-nav {
+    0%, 100% { transform: translate(-50%, 0px); }
+    50% { transform: translate(-50%, 10px); }
+}
+
+.floating-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.glow-link {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: 0.3s;
+    position: relative;
+}
+
+.glow-link:hover, .glow-link.active {
+    color: var(--neon-blue);
+    text-shadow: var(--text-glow);
+}
+
+.glow-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--neon-blue);
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* Space Container */
+.space-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    min-height: 100vh;
+    padding: 120px 40px 40px;
+    position: relative;
+}
+
+/* Stat Boxes (About) */
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+    gap: 15px;
+}
+.stat-box {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    border-radius: 12px;
+    padding: 15px 10px;
+    text-align: center;
+    flex: 1;
+    transition: 0.3s;
+}
+.stat-box:hover {
+    background: rgba(0, 243, 255, 0.1);
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+}
+.stat-val {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 5px;
+}
+.neon-blue-text { color: var(--neon-blue); text-shadow: 0 0 8px var(--neon-blue); }
+.neon-green-text { color: var(--neon-green); text-shadow: 0 0 8px var(--neon-green); }
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #ccc;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Contact Form */
+.contact-form textarea {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    padding: 12px 15px;
+    border-radius: 8px;
+    color: var(--neon-purple);
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+    resize: none;
+    width: 100%;
+    margin-bottom: 5px;
+}
+.contact-form textarea:focus {
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 10px rgba(188, 19, 254, 0.5);
+    background: rgba(188, 19, 254, 0.05);
+}
+.contact-form button {
+    width: 100%;
+    margin-top: 5px;
+}
+.contact-form input:focus {
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 10px rgba(188, 19, 254, 0.5);
+    color: var(--neon-purple);
+}
+
+.service-subtitle {
+    font-size: 0.95rem;
+    color: var(--neon-blue);
+    opacity: 0.8;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Floating Modules */
+.floating-module {
+    background: var(--glass-dark);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(0, 243, 255, 0.3);
+    border-bottom: 1px solid rgba(188, 19, 254, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    min-width: 320px;
+    max-width: 450px;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 243, 255, 0.05);
+    transition: box-shadow 0.4s;
+    will-change: transform;
+}
+
+.focus-module {
+    border: 1px solid var(--neon-blue);
+    box-shadow: var(--box-glow), inset 0 0 30px rgba(0, 243, 255, 0.1);
+}
+
+.floating-module:hover {
+    box-shadow: 0 0 40px rgba(0, 243, 255, 0.4), inset 0 0 30px rgba(0, 243, 255, 0.2);
+}
+
+.module-content h2 {
+    color: var(--neon-blue);
+    margin-bottom: 15px;
+    text-align: center;
+    text-shadow: var(--text-glow);
+}
+
+.module-content p {
+    text-align: center;
+    color: #ccc;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+/* Zero Gravity Levitation Animations (Asynchronous) */
+.levitate-slow {
+    animation: hover-slow 8s ease-in-out infinite alternate;
+}
+.levitate-medium {
+    animation: hover-medium 6s ease-in-out infinite alternate-reverse;
+}
+.levitate-fast {
+    animation: hover-fast 7s ease-in-out infinite alternate;
+}
+.levitate-float {
+    animation: hover-float 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes hover-slow {
+    0% { transform: translateY(0) rotate(-1deg); }
+    100% { transform: translateY(-20px) rotate(1deg); }
+}
+@keyframes hover-medium {
+    0% { transform: translateY(-5px) rotate(0deg); }
+    100% { transform: translateY(-25px) rotate(-1deg); }
+}
+@keyframes hover-fast {
+    0% { transform: translateY(5px) rotate(1deg); }
+    100% { transform: translateY(-15px) rotate(-1.5deg); }
+}
+@keyframes hover-float {
+    0% { transform: translateY(-10px) rotate(-0.5deg); }
+    100% { transform: translateY(10px) rotate(0.5deg); }
+}
+
+/* Form Styles */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.input-group label {
+    font-size: 0.95rem;
+    color: #88c0d0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input, select {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    padding: 12px 15px;
+    border-radius: 8px;
+    color: var(--neon-blue);
+    font-size: 1.1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+    background: rgba(0, 243, 255, 0.05);
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper::after {
+    content: "▼";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--neon-blue);
+    pointer-events: none;
+    font-size: 0.8rem;
+}
+
+select {
+    appearance: none;
+    width: 100%;
+}
+
+select option {
+    background: var(--space-bg);
+    color: var(--neon-blue);
+}
+
+/* Glowing Buttons */
+.glow-btn {
+    background: transparent;
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    padding: 15px;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+    margin-top: 10px;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+}
+
+.glow-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(0, 243, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: 0.5s ease;
+}
+
+.glow-btn:hover {
+    box-shadow: var(--box-glow), 0 0 20px var(--neon-blue) inset;
+    color: #fff;
+    text-shadow: 0 0 5px #fff;
+}
+
+.glow-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.small-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Light Beams */
+.light-beam {
+    position: absolute;
+    z-index: 1;
+    background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.8), transparent);
+    box-shadow: 0 0 20px var(--neon-blue);
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: pulse-beam 4s infinite alternate;
+}
+
+.beam-1 {
+    width: 300px;
+    height: 2px;
+    top: 30%;
+    left: 20%;
+    transform: rotate(15deg);
+}
+
+.beam-2 {
+    width: 400px;
+    height: 2px;
+    top: 60%;
+    right: 15%;
+    transform: rotate(-25deg);
+    background: linear-gradient(90deg, transparent, rgba(188, 19, 254, 0.8), transparent);
+    box-shadow: 0 0 20px var(--neon-purple);
+    animation: pulse-beam-2 5s infinite alternate;
+}
+
+@keyframes pulse-beam {
+    0% { opacity: 0.3; transform: scaleX(0.8) rotate(15deg); }
+    100% { opacity: 0.8; transform: scaleX(1.2) rotate(15deg); }
+}
+
+@keyframes pulse-beam-2 {
+    0% { opacity: 0.3; transform: scaleX(0.8) rotate(-25deg); }
+    100% { opacity: 0.8; transform: scaleX(1.1) rotate(-25deg); }
+}
+
+/* Result Module Specifics */
+.result-module {
+    border-color: var(--neon-green);
+    box-shadow: 0 0 30px rgba(57, 255, 20, 0.2);
+    margin-top: 20px;
+    max-width: 500px;
+}
+
+.neon-text.success {
+    color: var(--neon-green);
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.7);
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.result-data {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.result-data .icon {
+    font-size: 2rem;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.5));
+}
+
+.data-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.data-text .label {
+    font-size: 0.85rem;
+    color: #aaa;
+    text-transform: uppercase;
+}
+
+.data-text .value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.value.score.neon-green {
+    color: var(--neon-green);
+    text-shadow: 0 0 8px var(--neon-green);
+}
+
+.suggestions-box {
+    background: rgba(57, 255, 20, 0.05);
+    border: 1px dashed rgba(57, 255, 20, 0.3);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.suggestions-box h3 {
+    color: var(--neon-green);
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.suggestions-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.suggestions-box li {
+    font-size: 1rem;
+    color: #ddd;
+    position: relative;
+    padding-left: 20px;
+}
+
+.suggestions-box li::before {
+    content: "►";
+    position: absolute;
+    left: 0;
+    color: var(--neon-green);
+    font-size: 0.8rem;
+    top: 3px;
+    text-shadow: 0 0 5px var(--neon-green);
+}
